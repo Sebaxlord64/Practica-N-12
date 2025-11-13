@@ -1,0 +1,15 @@
+<div class="agregar-container">
+  <h2>Agregar Nueva Palabra</h2>
+
+  <input
+    type="text"
+    [(ngModel)]="nuevaPalabra"
+    placeholder="Escriba una palabra"
+    class="input-text"
+    (keyup.enter)="agregarPalabra()"
+  />
+
+  <button class="btn-agregar" (click)="agregarPalabra()">
+    Agregar
+  </button>
+</div>

@@ -1,0 +1,26 @@
+<div class="lista-container">
+  <h2>Lista de Palabras</h2>
+
+  <ul class="lista">
+    <li *ngFor="let palabra of palabras; let i = index" class="item">
+
+      <!-- Texto normal -->
+      <span *ngIf="editIndex !== i" class="texto">{{ palabra }}</span>
+
+      <!-- Modo edición -->
+      <input *ngIf="editIndex === i" [(ngModel)]="editValue" class="input-editar" />
+
+      <div class="botones">
+        <!-- Botón Editar -->
+        <button *ngIf="editIndex !== i" class="btn editar" (click)="editar(i)">Editar</button>
+
+        <!-- Botón Guardar -->
+        <button *ngIf="editIndex === i" class="btn guardar" (click)="guardar(i)">Guardar</button>
+
+        <!-- Botón Eliminar -->
+        <button class="btn eliminar" (click)="eliminar(i)">Eliminar</button>
+      </div>
+
+    </li>
+  </ul>
+</div>
